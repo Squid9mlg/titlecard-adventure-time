@@ -1,0 +1,28 @@
+name: Title Card Giornaliera
+
+on:
+  schedule:
+    # 16:00 in Italia (ora solare CET, UTC+1) -> "0 15 * * *"
+    # 04:00 di notte in Italia (ora solare CET, UTC+1) -> "0 3 * * *"
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+jobs:
+  invia-foto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installa requests
+        run: pip install requests
+
+      - name: Invia title card casuale su Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python invia_foto.py
